@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using TMPro;
 public class EnemySpawning : MonoBehaviour
 {
     public Rigidbody enemy;
@@ -7,25 +8,39 @@ public class EnemySpawning : MonoBehaviour
     private float SpawnZ;
     public Transform player;
     private int spawnTimer;
+    public int EndTimer;
     private int spawnFaster;
+    public TextMeshProUGUI scoreText;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         spawnTimer = 0;
         spawnFaster = 2;
+        EndTimer = 2000;
     }
 
     // Update is called once per frame
     void Update()
     {
+        scoreText.text = "Keep Staying Alive!";
         spawnTimer = spawnTimer + 1;
-        if((500 - spawnFaster) < 0)
+        if((10000 - spawnFaster) < 0)
         {
-            SceneManager.LoadScene("GameWin");
+            scoreText.text = "Survive For:" + EndTimer;
+            spawnTimer = 500;
+            EndTimer = EndTimer - 1;
+            Debug.Log(EndTimer);
+            if(EndTimer < 0)
+            {
+                SceneManager.LoadScene("GameWin");
+            }
+
+            
         }
         if(spawnTimer > 500 - spawnFaster)
         {
+            
         int Side = Random.Range(1,2);
         if(Side == 1)
         {
@@ -48,7 +63,8 @@ public class EnemySpawning : MonoBehaviour
 
         Rigidbody spawned = Instantiate(enemy, SpawnLocation, transform.rotation);
         spawnTimer = 0;
-        spawnFaster = spawnFaster + 5;
+        
+        spawnFaster = spawnFaster + 10;
         }
     }
 }

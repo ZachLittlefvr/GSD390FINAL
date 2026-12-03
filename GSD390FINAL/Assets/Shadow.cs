@@ -3,6 +3,7 @@ using UnityEngine;
 public class Shadow : MonoBehaviour
 {
     public Transform Player;
+    public float height;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -13,6 +14,6 @@ public class Shadow : MonoBehaviour
     void Update()
     {
         
-        transform.position = new Vector3(Player.position.x,0.01f ,Player.position.z);
+        transform.position = new Vector3(Player.position.x,height ,Player.position.z);
     }
 }
